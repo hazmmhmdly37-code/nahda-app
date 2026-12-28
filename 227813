@@ -1,0 +1,1952 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B5D36" />
+  <title>نهضة – معاً نبني مجتمعاً أقوى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #0B5D36;
+      --primary-dark: #073D23;
+      --primary-light: #E8F5EE;
+      --primary-mid: #1E8E5A;
+      --accent-blue: #1570EF;
+      --accent-blue-bg: #EFF8FF;
+      --danger: #D92D20;
+      --warning: #DC6803;
+      --warning-bg: #FFFAEB;
+      --success: #039855;
+      --success-bg: #ECFDF3;
+      --bg: #F3F6F4;
+      --surface: #FFFFFF;
+      --text: #101828;
+      --text-muted: #475467;
+      --border: #E4E7EC;
+      --shadow-sm: 0 2px 6px rgba(16, 24, 40, 0.06);
+      --shadow-md: 0 6px 18px rgba(11, 93, 54, 0.10);
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --nav-height: 68px;
+      --header-height: 60px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: #E7ECE9;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    img { max-width: 100%; display: block; }
+
+    .app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+      box-shadow: 0 0 40px rgba(0,0,0,0.10);
+      padding-bottom: calc(var(--nav-height) + 16px);
+      transition: max-width 0.25s ease;
+    }
+    .app-shell.wide-mode { max-width: 1120px; }
+    .app-shell.no-nav { padding-bottom: 24px; }
+
+    .dev-banner {
+      background: #101828; color: #F9FAFB; font-size: 11.5px;
+      padding: 6px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .dev-banner button {
+      background: var(--primary-mid); color: #fff; padding: 3px 9px;
+      border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+
+    .top-header {
+      position: sticky; top: 0; z-index: 40; height: var(--header-height);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; box-shadow: var(--shadow-sm);
+    }
+    .header-left, .header-right { display: flex; align-items: center; gap: 8px; min-width: 44px; }
+    .header-center { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 19px; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; position: relative; transition: background 0.2s;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,0.14); }
+    .notif-badge {
+      position: absolute; top: 4px; left: 4px; background: var(--danger); color: #fff;
+      font-size: 10px; font-weight: 800; min-width: 18px; height: 18px; border-radius: 99px;
+      display: flex; align-items: center; justify-content: center; padding: 0 4px; border: 2px solid var(--primary);
+    }
+    .hidden { display: none !important; }
+
+    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .splash-screen {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4FAF6 55%, #0B5D36 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 48px 20px 28px; text-align: center; position: relative; overflow: hidden;
+    }
+    .splash-title { font-size: 44px; font-weight: 900; color: var(--primary); line-height: 1.1; margin-top: 8px; }
+    .splash-slogan { font-size: 16px; font-weight: 700; color: var(--text-muted); margin-top: 6px; }
+    .splash-skyline { width: 100%; max-width: 440px; margin: 16px auto 0; }
+    .loader-box { color: #fff; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .spinner {
+      width: 34px; height: 34px; border: 3.5px solid rgba(255,255,255,0.3);
+      border-top-color: #fff; border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .page-pad { padding: 14px; }
+    .hero-card {
+      position: relative; border-radius: var(--radius-lg); overflow: hidden; min-height: 175px;
+      background: linear-gradient(135deg, #073D23 0%, #0B5D36 60%, #197B4B 100%);
+      color: #fff; display: flex; align-items: flex-end; padding: 18px;
+      box-shadow: var(--shadow-md); margin-bottom: 14px;
+    }
+    .hero-bg-svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.28; pointer-events: none; }
+    .hero-overlay { position: relative; z-index: 2; width: 100%; }
+    .hero-overlay h2 { font-size: 20px; font-weight: 800; line-height: 1.35; }
+    .hero-overlay p { font-size: 14px; opacity: 0.92; margin-top: 4px; font-weight: 600; }
+
+    .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .pillar-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 12px 8px; text-align: center; box-shadow: var(--shadow-sm); transition: transform 0.15s;
+    }
+    .pillar-card:active { transform: scale(0.97); }
+    .pillar-icon {
+      width: 44px; height: 44px; margin: 0 auto 8px; border-radius: 50%;
+      background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center;
+    }
+    .pillar-card h3 { font-size: 14px; font-weight: 800; color: var(--primary-dark); }
+    .pillar-card span { font-size: 11px; color: var(--text-muted); display: block; margin-top: 2px; }
+
+    .section-divider {
+      display: flex; align-items: center; gap: 10px; margin: 14px 0 12px;
+      color: var(--primary-dark); font-weight: 800; font-size: 16px;
+    }
+    .section-divider::before, .section-divider::after { content: ""; flex: 1; height: 1.5px; background: #D0D5DD; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .service-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 14px 8px; text-align: center; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .service-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .service-icon {
+      width: 46px; height: 46px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 8px;
+    }
+    .service-card h4 { font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .service-card p { font-size: 10.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.3; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 14px; box-shadow: var(--shadow-sm); margin-bottom: 12px;
+    }
+    .req-card {
+      display: flex; gap: 12px; padding: 12px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-sm); margin-bottom: 12px; align-items: stretch;
+    }
+    .req-thumb {
+      width: 94px; min-width: 94px; height: 98px; border-radius: 12px; overflow: hidden;
+      background: var(--primary-light); display: flex; align-items: center; justify-content: center;
+      color: var(--primary); font-weight: 800; font-size: 12px;
+    }
+    .req-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .req-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+    .req-title { font-size: 15px; font-weight: 800; color: var(--text); margin: 4px 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .req-meta { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 800; width: fit-content; }
+    .badge-danger { background: var(--danger); color: #fff; }
+    .badge-warning { background: var(--warning-bg); color: var(--warning); border: 1px solid #FEDF89; }
+    .badge-success { background: var(--success-bg); color: var(--success); border: 1px solid #A6F4C5; }
+    .badge-gray { background: #F2F4F7; color: #344054; }
+    .badge-blue { background: var(--accent-blue-bg); color: var(--accent-blue); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 16px; border-radius: 12px; font-weight: 800; font-size: 14px; transition: all 0.15s;
+    }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
+    .btn-block { width: 100%; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline-danger { background: #fff; color: var(--danger); border: 1.5px solid #FDA29B; }
+    .btn-outline-primary { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-google { background: #fff; color: #344054; border: 1.5px solid var(--border); box-shadow: var(--shadow-sm); }
+    .btn-google:hover { background: #F9FAFB; }
+    .btn-soft { background: var(--primary-light); color: var(--primary-dark); }
+
+    .search-box { position: relative; margin-bottom: 10px; }
+    .search-box input {
+      width: 100%; padding: 11px 40px 11px 14px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: #fff; font-size: 14px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+    .search-box svg { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+
+    .chips-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+    .chips-row::-webkit-scrollbar { display: none; }
+    .chip {
+      padding: 7px 14px; border-radius: 99px; font-size: 12.5px; font-weight: 700;
+      background: #fff; border: 1px solid var(--border); color: var(--text-muted); white-space: nowrap;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .form-group { margin-bottom: 13px; }
+    .form-label { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 6px; color: var(--text); }
+    .form-control {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1.5px solid var(--border); background: #fff; font-size: 14px; outline: none;
+    }
+    .form-control:focus { border-color: var(--primary); }
+    textarea.form-control { min-height: 96px; resize: vertical; }
+    .filter-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+
+    .need-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .need-option {
+      border: 1.5px solid var(--border); background: #fff; border-radius: 14px;
+      padding: 12px 6px; text-align: center; cursor: pointer; transition: 0.15s;
+    }
+    .need-option.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+    .need-option span { display: block; font-size: 12.5px; font-weight: 800; margin-top: 5px; }
+
+    .privacy-box {
+      background: var(--primary-light); border: 1px solid #A6F4C5; color: var(--primary-dark);
+      border-radius: 12px; padding: 11px 14px; display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 13.5px; margin: 12px 0;
+    }
+
+    .profile-hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      padding: 20px 16px 46px; color: #fff; text-align: center;
+      border-bottom-left-radius: 26px; border-bottom-right-radius: 26px;
+    }
+    .profile-card-wrap { padding: 0 14px; margin-top: -34px; }
+    .avatar-circle {
+      width: 74px; height: 74px; border-radius: 50%; margin: 0 auto 8px;
+      background: #fff; color: var(--primary); border: 3px solid var(--primary-light);
+      display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900;
+      overflow: hidden; box-shadow: var(--shadow-sm);
+    }
+    .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+    .menu-list { background: #fff; border-radius: var(--radius-md); border: 1px solid var(--border); overflow: hidden; margin-bottom: 14px; }
+    .menu-item {
+      width: 100%; padding: 14px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); text-align: right; font-weight: 700; font-size: 14.5px;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-item-left { display: flex; align-items: center; gap: 12px; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 480px; height: var(--nav-height);
+      background: #fff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr); z-index: 45;
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.05);
+    }
+    .app-shell.wide-mode .bottom-nav { max-width: 1120px; }
+    .nav-tab {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; color: var(--text-muted); font-size: 11.5px; font-weight: 700;
+    }
+    .nav-tab.active { color: var(--primary); font-weight: 800; }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(16, 24, 40, 0.5); z-index: 70; display: none; }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 290px; max-width: 85vw;
+      background: #fff; z-index: 75; transform: translateX(100%);
+      transition: transform 0.24s ease; display: flex; flex-direction: column;
+      box-shadow: -4px 0 24px rgba(0,0,0,0.18);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-header { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #fff; padding: 20px 16px; }
+    .drawer-links { flex: 1; overflow-y: auto; padding: 10px; }
+    .drawer-link {
+      width: 100%; display: flex; align-items: center; gap: 12px;
+      padding: 11px 12px; border-radius: 10px; font-weight: 700; font-size: 14px; color: var(--text); text-align: right;
+    }
+    .drawer-link:hover { background: var(--primary-light); color: var(--primary-dark); }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(16, 24, 40, 0.55);
+      z-index: 80; display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: var(--radius-lg); width: 100%; max-width: 480px;
+      max-height: 88vh; overflow-y: auto; padding: 18px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+    }
+    .modal-head h3 { font-size: 17px; font-weight: 800; color: var(--primary-dark); }
+
+    .toast-wrap {
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+      z-index: 95; width: calc(100% - 28px); max-width: 440px; pointer-events: none;
+    }
+    .toast {
+      background: #101828; color: #fff; padding: 12px 16px; border-radius: 12px;
+      font-size: 13.5px; font-weight: 700; box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      margin-bottom: 8px; display: flex; align-items: center; gap: 8px; animation: fadeIn 0.2s ease;
+    }
+    .toast.success { background: var(--primary); }
+    .toast.error { background: var(--danger); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; text-align: center; box-shadow: var(--shadow-sm); }
+    .stat-val { font-size: 26px; font-weight: 900; color: var(--primary); line-height: 1.2; }
+    .stat-lbl { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-top: 4px; }
+    .code-box {
+      background: #0F172A; color: #E2E8F0; padding: 12px; border-radius: 10px;
+      font-family: monospace; font-size: 11.5px; direction: ltr; text-align: left;
+      overflow-x: auto; max-height: 220px; white-space: pre;
+    }
+    .empty-state {
+      text-align: center; padding: 34px 16px; color: var(--text-muted);
+      background: #fff; border: 1px dashed #D0D5DD; border-radius: var(--radius-md);
+    }
+    .security-list { list-style: none; }
+    .security-list li {
+      display: flex; align-items: center; gap: 10px; padding: 10px 0;
+      border-bottom: 1px solid var(--border); font-weight: 700; font-size: 14px;
+    }
+    .security-list li:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <div class="app-shell no-nav" id="appShell">
+    <div class="dev-banner" id="devBanner">
+      <span id="devBannerText">الوضع المحلي الآمن (قبل ربط Firebase)</span>
+      <button type="button" data-action="open-dev-panel">إعدادات المطور والربط</button>
+    </div>
+
+    <header class="top-header hidden" id="topHeader">
+      <div class="header-right">
+        <button class="icon-btn" id="menuBtn" type="button" data-action="open-drawer" aria-label="القائمة">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <button class="icon-btn hidden" id="backBtn" type="button" data-action="go-back" aria-label="رجوع">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="header-center" id="headerTitleWrap">
+        <svg id="headerFlag" width="26" height="18" viewBox="0 0 36 24" style="border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,0.3)">
+          <rect width="36" height="8" y="0" fill="#D21034"/>
+          <rect width="36" height="8" y="8" fill="#FFFFFF"/>
+          <rect width="36" height="8" y="16" fill="#000000"/>
+          <polygon points="0,0 14,12 0,24" fill="#007229"/>
+        </svg>
+        <span id="headerTitle">نهضة</span>
+      </div>
+
+      <div class="header-left">
+        <button class="icon-btn" type="button" data-nav="notifications" aria-label="الإشعارات">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="notif-badge hidden" id="headerNotifBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. SPLASH -->
+    <section class="view active" id="view-splash">
+      <div class="splash-screen">
+        <div>
+          <svg width="130" height="115" viewBox="0 0 140 120" style="margin:0 auto">
+            <g fill="none" stroke="#F79009" stroke-width="3" stroke-linecap="round">
+              <line x1="70" y1="8" x2="70" y2="20"/><line x1="42" y1="16" x2="49" y2="25"/><line x1="98" y1="16" x2="91" y2="25"/>
+              <line x1="25" y1="34" x2="36" y2="39"/><line x1="115" y1="34" x2="104" y2="39"/>
+            </g>
+            <path d="M46 40 A24 24 0 0 1 94 40" fill="#FDB022" opacity="0.85"/>
+            <path d="M60 32 L82 32 L85 45 L79 58 L83 68 L74 78 L60 76 L56 64 L52 54 L57 42 Z" fill="#0B5D36"/>
+            <path d="M24 58 C24 85 48 96 68 96 C46 86 38 72 36 52 Z" fill="#073D23"/>
+            <path d="M116 58 C116 85 92 96 72 96 C94 86 102 72 104 52 Z" fill="#073D23"/>
+            <path d="M24 98 Q70 86 116 100 L116 106 Q70 92 24 104 Z" fill="#D21034"/>
+            <path d="M24 104 Q70 92 116 106 L116 112 Q70 98 24 110 Z" fill="#007229"/>
+          </svg>
+          <div class="splash-title">نهضة</div>
+          <div class="splash-slogan">معاً نبني مجتمعاً أقوى</div>
+        </div>
+        <svg class="splash-skyline" viewBox="0 0 400 130" fill="none">
+          <path d="M0 105 Q100 95 200 105 T400 102 L400 130 L0 130 Z" fill="#073D23" opacity="0.45"/>
+          <rect x="65" y="65" width="22" height="45" rx="2" fill="#0B5D36" opacity="0.4"/>
+          <rect x="95" y="50" width="26" height="60" rx="2" fill="#0B5D36" opacity="0.5"/>
+          <path d="M285 110 L292 36 Q305 24 318 36 L325 110 Z" fill="#073D23" opacity="0.55"/>
+        </svg>
+        <div class="loader-box">
+          <div class="spinner"></div>
+          <span style="font-size:14px;font-weight:700">جاري التحميل...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LOGIN -->
+    <section class="view" id="view-login">
+      <div class="page-pad" style="padding-top:26px">
+        <div style="text-align:center;margin-bottom:20px">
+          <div style="font-size:32px;font-weight:900;color:var(--primary)">نهضة – NAHDA</div>
+          <p style="color:var(--text-muted);font-size:14px;font-weight:600">سجل دخولك للمساهمة أو طلب الدعم بأمان</p>
+        </div>
+        <div class="card">
+          <button type="button" class="btn btn-google btn-block" data-action="google-login" style="margin-bottom:14px">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.3 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-2H12z"/></svg>
+            الدخول السريع بحساب جوجل
+          </button>
+          <div class="section-divider" style="font-size:12px;color:var(--text-muted);margin:10px 0 14px">أو عبر البريد الإلكتروني</div>
+          <form id="loginForm">
+            <div class="form-group">
+              <label class="form-label">البريد الإلكتروني</label>
+              <input type="email" id="loginEmail" class="form-control" placeholder="name@example.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">كلمة المرور</label>
+              <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required />
+            </div>
+            <div style="text-align:left;margin-bottom:14px">
+              <button type="button" data-action="forgot-password" style="color:var(--primary);font-size:13px;font-weight:700">نسيت كلمة المرور؟</button>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">تسجيل الدخول</button>
+          </form>
+        </div>
+        <div style="text-align:center;display:flex;flex-direction:column;gap:10px;margin-top:14px">
+          <button type="button" class="btn btn-soft btn-block" data-nav="register">إنشاء حساب جديد</button>
+          <button type="button" class="btn btn-outline-primary btn-block" data-action="guest-enter">تصفح المنصة كزائر</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REGISTER -->
+    <section class="view" id="view-register">
+      <div class="page-pad">
+        <div class="card">
+          <h2 style="font-size:20px;font-weight:800;color:var(--primary-dark);margin-bottom:4px">إنشاء حساب جديد</h2>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px">انضم لمجتمع نهضة السوداني للتكافل والتنمية</p>
+          <button type="button" class="btn btn-google btn-block" data-action="google-login" style="margin-bottom:12px">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.8 3.3 14.6 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-2H12z"/></svg>
+            التسجيل بحساب جوجل
+          </button>
+          <form id="registerForm">
+            <div class="form-group">
+              <label class="form-label">الاسم الكامل</label>
+              <input type="text" id="regName" class="form-control" placeholder="مثال: أحمد محمد علي" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">البريد الإلكتروني</label>
+              <input type="email" id="regEmail" class="form-control" placeholder="name@example.com" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">رقم الهاتف (سري ولا يظهر للعامة)</label>
+              <input type="tel" id="regPhone" class="form-control" placeholder="09xxxxxxxx" />
+            </div>
+            <div class="filter-grid-2">
+              <div class="form-group">
+                <label class="form-label">الولاية</label>
+                <select id="regState" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">المنطقة / المحلية</label>
+                <input type="text" id="regLocality" class="form-control" placeholder="مثال: أم درمان" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">نوع الحساب</label>
+              <select id="regRole" class="form-control" required>
+                <option value="citizen">مواطن (مستخدم عادي)</option>
+                <option value="volunteer">متطوع / داعم</option>
+                <option value="organization">مؤسسة / شركة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">كلمة المرور (6 أحرف فأكثر)</label>
+              <input type="password" id="regPassword" class="form-control" minlength="6" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">إنشاء الحساب</button>
+          </form>
+        </div>
+        <button type="button" class="btn btn-soft btn-block" data-nav="login">لديك حساب بالفعل؟ تسجيل الدخول</button>
+      </div>
+    </section>
+
+    <!-- 4. HOME -->
+    <section class="view" id="view-home">
+      <div class="page-pad">
+        <div class="hero-card">
+          <svg class="hero-bg-svg" viewBox="0 0 400 180" preserveAspectRatio="none">
+            <circle cx="330" cy="45" r="70" fill="#FDB022" opacity="0.25"/>
+            <path d="M0 140 Q120 110 240 140 T400 130 L400 180 L0 180 Z" fill="#000" opacity="0.35"/>
+          </svg>
+          <div class="hero-overlay">
+            <h2>من مواطن إلى مواطن</h2>
+            <p>يد العون تصل للجميع</p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <button type="button" class="pillar-card" data-nav="help-requests">
+            <div class="pillar-icon">🤝</div>
+            <h3>التكافل</h3>
+            <span>نساند بعضنا</span>
+          </button>
+          <button type="button" class="pillar-card" data-nav="citizen-voice">
+            <div class="pillar-icon">👥</div>
+            <h3>المجتمع</h3>
+            <span>نتحد ونتعاون</span>
+          </button>
+          <button type="button" class="pillar-card" data-nav="initiatives">
+            <div class="pillar-icon">🌱</div>
+            <h3>التنمية</h3>
+            <span>نبني المستقبل</span>
+          </button>
+        </div>
+
+        <div class="section-divider">خدمات المجتمع</div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. HELP REQUESTS -->
+    <section class="view" id="view-help-requests">
+      <div class="page-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px">
+          <h2 style="font-size:18px;font-weight:800">طلبات المساعدة</h2>
+          <button type="button" class="btn btn-primary btn-sm" data-nav="create-request">+ تقديم طلب</button>
+        </div>
+        <div class="search-box">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="reqSearch" placeholder="ابحث عن طلب أو منطقة..." />
+        </div>
+        <div class="chips-row" id="reqSortChips">
+          <button type="button" class="chip active" data-sort="newest">الأحدث</button>
+          <button type="button" class="chip" data-sort="nearest">الأقرب إليك</button>
+          <button type="button" class="chip" data-sort="most_supported">الأكثر دعماً</button>
+        </div>
+        <div class="filter-grid-2">
+          <select id="reqCatFilter" class="form-control">
+            <option value="">كل الاحتياجات</option>
+            <option value="غذاء">مساعدات غذائية</option>
+            <option value="علاج">مساعدات علاجية</option>
+            <option value="سكن">مساعدات سكن</option>
+            <option value="تعليم">مساعدات تعليمية</option>
+            <option value="مالية">مساعدات مالية</option>
+            <option value="أخرى">احتياجات أخرى</option>
+          </select>
+          <select id="reqStateFilter" class="form-control"></select>
+        </div>
+        <div id="helpRequestsList"></div>
+      </div>
+    </section>
+
+    <!-- 6. HELP DETAILS -->
+    <section class="view" id="view-help-details">
+      <div class="page-pad" id="helpDetailsContainer"></div>
+    </section>
+
+    <!-- 7. CREATE REQUEST -->
+    <section class="view" id="view-create-request">
+      <div class="page-pad">
+        <div class="card">
+          <h2 style="font-size:18px;font-weight:800;margin-bottom:12px">تقديم طلب مساعدة</h2>
+          <form id="createRequestForm">
+            <label class="form-label">نوع الاحتياج</label>
+            <div class="need-grid" id="needTypeGrid">
+              <div class="need-option selected" data-need="غذاء">🥗<span>غذاء</span></div>
+              <div class="need-option" data-need="سكن">🏠<span>سكن</span></div>
+              <div class="need-option" data-need="علاج">🩺<span>علاج</span></div>
+              <div class="need-option" data-need="تعليم">📚<span>تعليم</span></div>
+              <div class="need-option" data-need="مالية">💳<span>مالية</span></div>
+              <div class="need-option" data-need="أخرى">🤝<span>أخرى</span></div>
+            </div>
+            <div class="filter-grid-2">
+              <div class="form-group">
+                <label class="form-label">الولاية</label>
+                <select id="crState" class="form-control" required></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">المنطقة / الحي</label>
+                <input type="text" id="crLocality" class="form-control" placeholder="مثال: أم درمان - الثورة" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">عنوان الطلب المختصر</label>
+              <input type="text" id="crTitle" class="form-control" placeholder="مثال: أسرة تحتاج مواد غذائية أساسية" required maxlength="90" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">تفاصيل الاحتياج (يُمنع كتابة رقم الهاتف هنا)</label>
+              <textarea id="crDesc" class="form-control" placeholder="اشرح احتياجك هنا بوضوح..." required></textarea>
+            </div>
+            <div class="filter-grid-2">
+              <div class="form-group">
+                <label class="form-label">عدد المستفيدين</label>
+                <input type="number" id="crBeneficiaries" class="form-control" min="1" max="100" value="1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">مستوى الدعم المطلوب</label>
+                <select id="crUrgency" class="form-control">
+                  <option value="عادي">عادي</option>
+                  <option value="عاجل">عاجل</option>
+                  <option value="طارئ">طارئ جداً</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">وسيلة تواصل آمنة (تُحفظ سرياً للإدارة فقط)</label>
+              <input type="text" id="crPrivateContact" class="form-control" placeholder="رقم هاتف أو وسيلة تواصل سرية" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">صورة توضيحية اختيارية (حتى 2MB)</label>
+              <input type="file" id="crImage" class="form-control" accept="image/*" />
+            </div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;margin-bottom:14px">
+              <input type="checkbox" id="crPolicyCheck" required />
+              أوافق على سياسة الخصوصية وأقر بأن المعلومات المقدمة حقيقية
+            </label>
+            <button type="submit" class="btn btn-primary btn-block">إرسال الطلب للمراجعة</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. INITIATIVES -->
+    <section class="view" id="view-initiatives">
+      <div class="page-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h2 style="font-size:18px;font-weight:800">المبادرات المجتمعية</h2>
+          <button type="button" class="btn btn-primary btn-sm" data-action="create-initiative-modal">+ مبادرة جديدة</button>
+        </div>
+        <div class="chips-row" id="initCatChips">
+          <button type="button" class="chip active" data-init-cat="">الجميع</button>
+          <button type="button" class="chip" data-init-cat="الزراعة">الزراعة</button>
+          <button type="button" class="chip" data-init-cat="البيئة">البيئة</button>
+          <button type="button" class="chip" data-init-cat="التعليم">التعليم</button>
+          <button type="button" class="chip" data-init-cat="الطاقة والصحة">الطاقة والصحة</button>
+        </div>
+        <div id="initiativesList"></div>
+      </div>
+    </section>
+
+    <!-- 9. JOBS -->
+    <section class="view" id="view-jobs">
+      <div class="page-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h2 style="font-size:18px;font-weight:800">الوظائف وفرص العمل</h2>
+          <button type="button" class="btn btn-primary btn-sm" data-action="create-job-modal">+ نشر وظيفة</button>
+        </div>
+        <div class="search-box">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="jobSearch" placeholder="ابحث بالمسمى الوظيفي أو المؤسسة..." />
+        </div>
+        <div class="filter-grid-2">
+          <select id="jobStateFilter" class="form-control"></select>
+          <select id="jobTypeFilter" class="form-control">
+            <option value="">كل أنواع العمل</option>
+            <option value="دوام كامل">دوام كامل</option>
+            <option value="دوام جزئي">دوام جزئي</option>
+            <option value="تدريب">تدريب</option>
+            <option value="عمل عن بُعد">عمل عن بُعد</option>
+          </select>
+        </div>
+        <div id="jobsList"></div>
+      </div>
+    </section>
+
+    <!-- 10. AGRICULTURE -->
+    <section class="view" id="view-agriculture">
+      <div class="page-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h2 style="font-size:18px;font-weight:800">الزراعة والتجارة</h2>
+          <button type="button" class="btn btn-primary btn-sm" data-action="create-agri-modal">+ إضافة عرض/طلب</button>
+        </div>
+        <div class="chips-row" id="agriCatChips">
+          <button type="button" class="chip active" data-agri-cat="">الكل</button>
+          <button type="button" class="chip" data-agri-cat="عرض منتجات">عرض منتجات</button>
+          <button type="button" class="chip" data-agri-cat="طلب منتجات">طلب منتجات</button>
+          <button type="button" class="chip" data-agri-cat="تعاون تجاري">تعاون تجاري</button>
+          <button type="button" class="chip" data-agri-cat="دعم المزارعين">دعم المزارعين</button>
+        </div>
+        <div id="agricultureList"></div>
+      </div>
+    </section>
+
+    <!-- 11. EDUCATION -->
+    <section class="view" id="view-education">
+      <div class="page-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h2 style="font-size:18px;font-weight:800">التعليم والمعرفة</h2>
+          <button type="button" class="btn btn-primary btn-sm" data-action="create-edu-modal">+ إضافة فرصة/مصدر</button>
+        </div>
+        <div class="chips-row" id="eduCatChips">
+          <button type="button" class="chip active" data-edu-cat="">الكل</button>
+          <button type="button" class="chip" data-edu-cat="منح دراسية">منح دراسية</button>
+          <button type="button" class="chip" data-edu-cat="دورات ودروس">دورات ودروس</button>
+          <button type="button" class="chip" data-edu-cat="مستلزمات مدرسية">مستلزمات مدرسية</button>
+          <button type="button" class="chip" data-edu-cat="دعم المدارس">دعم المدارس</button>
+        </div>
+        <div id="educationList"></div>
+      </div>
+    </section>
+
+    <!-- 12. CITIZEN VOICE -->
+    <section class="view" id="view-citizen-voice">
+      <div class="page-pad">
+        <div class="card">
+          <h2 style="font-size:18px;font-weight:800;margin-bottom:6px">صوت المواطن</h2>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px">أرسل شكواك أو مقترحك أو بلاغك المجتمعي بسرية تامة.</p>
+          <form id="citizenVoiceForm">
+            <div class="filter-grid-2">
+              <div class="form-group">
+                <label class="form-label">النوع</label>
+                <select id="cvType" class="form-control">
+                  <option value="مقترح">مقترح تنموي</option>
+                  <option value="شكوى">شكوى خدمية</option>
+                  <option value="بلاغ مجتمعي">بلاغ مجتمعي</option>
+                  <option value="ملاحظة">ملاحظة</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">الولاية</label>
+                <select id="cvState" class="form-control"></select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">العنوان</label>
+              <input type="text" id="cvTitle" class="form-control" placeholder="عنوان مختصر..." required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">التفاصيل</label>
+              <textarea id="cvDesc" class="form-control" placeholder="اكتب التفاصيل هنا..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">إرسال بسرية</button>
+          </form>
+        </div>
+        <h3 style="font-size:16px;font-weight:800;margin:14px 0 8px">بلاغاتي ومقترحاتي الخاصة</h3>
+        <div id="myCitizenReportsList"></div>
+      </div>
+    </section>
+
+    <!-- 13. PROFILE -->
+    <section class="view" id="view-profile">
+      <div id="profileContainer"></div>
+    </section>
+
+    <!-- 14. NOTIFICATIONS -->
+    <section class="view" id="view-notifications">
+      <div class="page-pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h2 style="font-size:18px;font-weight:800">الإشعارات</h2>
+          <button type="button" class="btn btn-soft btn-sm" data-action="mark-all-read">تحديد الكل كمقروء</button>
+        </div>
+        <div id="notificationsList"></div>
+      </div>
+    </section>
+
+    <!-- 15. SECURITY & TRUST -->
+    <section class="view" id="view-security-trust">
+      <div class="page-pad">
+        <div class="card" style="text-align:center;padding:24px 16px">
+          <div style="width:82px;height:82px;border-radius:24px;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:38px">🛡️</div>
+          <h2 style="font-size:20px;font-weight:900;color:var(--primary-dark);margin-bottom:14px">الأمان والثقة والخصوصية</h2>
+          <ul class="security-list" style="text-align:right">
+            <li><span style="color:var(--success)">✔</span> إخفاء بيانات المستفيدين الحساسة عن العامة</li>
+            <li><span style="color:var(--success)">✔</span> منع نشر أرقام الهواتف والعناوين المنزلية</li>
+            <li><span style="color:var(--success)">✔</span> مكافحة الاحتيال والطلبات الوهمية بالمراجعة</li>
+            <li><span style="color:var(--success)">✔</span> تأكيد الاستلام من الطرفين لشفافية الدعم</li>
+            <li><span style="color:var(--success)">✔</span> منع العنصرية والإساءة في كافة الأقسام</li>
+            <li><span style="color:var(--success)">✔</span> متابعة البلاغات بجدية وحظر المخالفين</li>
+          </ul>
+          <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--border);color:var(--primary);font-weight:800">
+            🤝 معاً .. نبني الثقة ونحمي مجتمعنا
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 16. ADMIN / DEV -->
+    <section class="view" id="view-admin">
+      <div class="page-pad" id="adminContainer"></div>
+    </section>
+
+    <nav class="bottom-nav hidden" id="bottomNav">
+      <button type="button" class="nav-tab active" data-nav="home"><span>🏠</span><span>الرئيسية</span></button>
+      <button type="button" class="nav-tab" data-nav="help-requests"><span>💚</span><span>المساعدات</span></button>
+      <button type="button" class="nav-tab" data-nav="initiatives"><span>🌱</span><span>المبادرات</span></button>
+      <button type="button" class="nav-tab" data-nav="profile"><span>👤</span><span>حسابي</span></button>
+    </nav>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" data-action="close-drawer"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <div style="font-size:22px;font-weight:900">تطبيق نهضة</div>
+      <div style="font-size:12.5px;opacity:0.9" id="drawerUserLabel">زائر</div>
+    </div>
+    <div class="drawer-links" id="drawerLinks"></div>
+  </aside>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">عنوان</h3>
+        <button type="button" data-action="close-modal" style="font-size:22px;color:var(--text-muted);padding:0 6px">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const storageGet = (k) => {
+        try { return localStorage.getItem(k); } catch (_) { return null; }
+      };
+      const storageSet = (k, v) => {
+        try { localStorage.setItem(k, v); } catch (_) {}
+      };
+      const storageRemove = (k) => {
+        try { localStorage.removeItem(k); } catch (_) {}
+      };
+
+      const toast = (msg, type = "") => {
+        const wrap = document.getElementById("toastWrap");
+        if (!wrap) return;
+        const el = document.createElement("div");
+        el.className = `toast ${type}`;
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      };
+
+      window.addEventListener("error", (e) => {
+        toast(`خطأ برمجي: ${e.message || "غير معروف"}`, "error");
+      });
+      window.addEventListener("unhandledrejection", (e) => {
+        console.error("Unhandled promise rejection:", e.reason);
+      });
+
+      const DEFAULT_FIREBASE_CONFIG = {
+        apiKey: "", authDomain: "", projectId: "",
+        storageBucket: "", messagingSenderId: "", appId: ""
+      };
+
+      const SUDAN_STATES = [
+        "الخرطوم", "الجزيرة", "البحر الأحمر", "كسلا", "القضارف", "سنار",
+        "النيل الأبيض", "النيل الأزرق", "نهر النيل", "الشمالية",
+        "شمال كردفان", "جنوب كردفان", "غرب كردفان",
+        "شمال دارفور", "جنوب دارفور", "شرق دارفور", "وسط دارفور", "غرب دارفور"
+      ];
+
+      const SERVICES_REGISTRY = [
+        { id: "help-requests", title: "طلب مساعدة", desc: "غذاء - علاج - سكن", color: "#0B5D36", bg: "#E8F5EE", icon: "💚" },
+        { id: "jobs", title: "الوظائف", desc: "فرص عمل وتدريب", color: "#1570EF", bg: "#EFF8FF", icon: "💼" },
+        { id: "agriculture", title: "الزراعة والتجارة", desc: "دعم المزارعين", color: "#039855", bg: "#ECFDF3", icon: "🌾" },
+        { id: "education", title: "التعليم", desc: "دورات مجانية ومنح", color: "#6941C6", bg: "#F4F3FF", icon: "📚" },
+        { id: "citizen-voice", title: "صوت المواطن", desc: "اقتراحات وشكاوى", color: "#DC6803", bg: "#FFFAEB", icon: "📢" },
+        { id: "initiatives", title: "مبادرات الأحياء", desc: "خدمات وتنمية", color: "#0E7090", bg: "#ECFAFF", icon: "🏘️" }
+      ];
+
+      const FIRESTORE_RULES_TEXT = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() { return request.auth != null; }
+    function isAdmin() {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if isSignedIn() && request.auth.uid == uid && request.resource.data.role != 'admin';
+      allow update: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+    }
+    match /help_requests/{id} {
+      allow read: if resource.data.status in ['approved', 'in_progress', 'completed'] || isAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.status == 'pending';
+      allow update: if isAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+    match /help_requests_private/{id} { allow read, write: if isAdmin(); }
+    match /citizen_reports/{id} {
+      allow create: if isSignedIn();
+      allow read, update: if isAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+    }
+    match /{col}/{id} {
+      allow read: if col in ['initiatives', 'jobs', 'agriculture_posts', 'education_posts'];
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin();
+    }
+  }
+}`;
+
+      const STORAGE_RULES_TEXT = `rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /nahda/{folder}/{userId}/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId && request.resource.size < 5 * 1024 * 1024;
+    }
+  }
+}`;
+
+      const LOCAL_KEY = "nahda_local_db_v1";
+      const FB_CFG_KEY = "nahda_firebase_cfg_v1";
+      const LOCAL_SESSION_KEY = "nahda_local_session_v1";
+
+      const seedData = () => ({
+        users: [{
+          uid: "demo-admin", fullName: "مدير منصة نهضة", email: "admin@nahda.sd",
+          state: "الخرطوم", locality: "الخرطوم", role: "admin", verified: true, photoURL: ""
+        }],
+        help_requests: [
+          { id: "req-1", ownerUid: "demo-admin", category: "غذاء", state: "الخرطوم", locality: "أم درمان", title: "أسرة تحتاج مواد غذائية أساسية", description: "أسرة مكونة من 5 أفراد تحتاج سلة غذائية عاجلة.", beneficiariesCount: 5, urgency: "عاجل", status: "approved", supportCount: 14, imageUrl: "", createdAt: Date.now() - 7200000 },
+          { id: "req-2", ownerUid: "demo-admin", category: "علاج", state: "الخرطوم", locality: "الخرطوم", title: "احتياج إلى أدوية مزمنة", description: "مريض يحتاج أدوية ضغط وسكري لمدة شهرين.", beneficiariesCount: 1, urgency: "طارئ", status: "in_progress", supportCount: 9, imageUrl: "", createdAt: Date.now() - 18000000 },
+          { id: "req-3", ownerUid: "demo-admin", category: "تعليم", state: "الجزيرة", locality: "ود مدني", title: "مستلزمات دراسية لأطفال", description: "حقائب ودفاتر مدرسية لطلاب المرحلة الأساسية.", beneficiariesCount: 4, urgency: "عادي", status: "approved", supportCount: 6, imageUrl: "", createdAt: Date.now() - 86400000 }
+        ],
+        help_requests_private: [],
+        initiatives: [
+          { id: "init-1", category: "البيئة", state: "الخرطوم", locality: "أم درمان", title: "حملة تشجير الأحياء", description: "معاً لبيئة أجمل في أحياء الولاية.", participantsCount: 42, joinedUids: [], status: "approved" },
+          { id: "init-2", category: "الطاقة والصحة", state: "الخرطوم", locality: "الخرطوم", title: "إنارة الأحياء بالطاقة الشمسية", description: "تركيب وحدات إنارة للممرات العامة.", participantsCount: 27, joinedUids: [], status: "approved" }
+        ],
+        jobs: [
+          { id: "job-1", title: "منسق ميداني للمبادرات", organization: "مبادرة نهضة التطوعية", state: "الخرطوم", locality: "بحري", workType: "دوام كامل", description: "تنسيق فرق المتطوعين وتوثيق الأنشطة." }
+        ],
+        agriculture_posts: [
+          { id: "agri-1", postType: "دعم المزارعين", state: "الجزيرة", locality: "المناقل", title: "توفير بذور محسنة لموسم الذرة", details: "دعم تعاوني لصغار المزارعين." }
+        ],
+        education_posts: [
+          { id: "edu-1", postType: "دورات ودروس", state: "الخرطوم", locality: "عن بُعد", title: "دورة أساسيات الأمن السيبراني", details: "محاضرات مجانية للطلاب والخريجين." }
+        ],
+        citizen_reports: [],
+        notifications: [
+          { id: "n-1", userUid: "all", title: "مرحباً بك في نهضة", body: "تأكد من إخفاء بياناتك الشخصية عند نشر أي طلب.", read: false, createdAt: Date.now() }
+        ]
+      });
+
+      const loadLocal = () => {
+        try {
+          const raw = storageGet(LOCAL_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.help_requests)) return parsed;
+          }
+        } catch (_) {}
+        const d = seedData();
+        storageSet(LOCAL_KEY, JSON.stringify(d));
+        return d;
+      };
+      const saveLocal = (d) => storageSet(LOCAL_KEY, JSON.stringify(d));
+
+      const loadLocalSession = () => {
+        try { return JSON.parse(storageGet(LOCAL_SESSION_KEY) || "null"); } catch (_) { return null; }
+      };
+      const saveLocalSession = (session) => {
+        if (session) storageSet(LOCAL_SESSION_KEY, JSON.stringify(session));
+        else storageRemove(LOCAL_SESSION_KEY);
+      };
+
+      const getFirebaseConfig = () => {
+        try {
+          const saved = JSON.parse(storageGet(FB_CFG_KEY) || "null");
+          if (saved && saved.apiKey && saved.projectId) return saved;
+        } catch (_) {}
+        return DEFAULT_FIREBASE_CONFIG.apiKey ? DEFAULT_FIREBASE_CONFIG : null;
+      };
+
+      const savedSession = loadLocalSession();
+
+      const state = {
+        db: loadLocal(),
+        fb: { enabled: false, app: null, auth: null, firestore: null, storage: null, sdk: null },
+        currentUser: savedSession?.user || null,
+        currentProfile: savedSession?.profile || null,
+        currentView: "splash",
+        historyStack: [],
+        selectedNeed: "غذاء",
+        reqSort: "newest",
+        initCat: "",
+        agriCat: "",
+        eduCat: "",
+        unsubs: [],
+        splashDone: false
+      };
+
+      const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+      const safeImgSrc = (url = "") => {
+        if (!url) return "";
+        if (url.startsWith("https://") || url.startsWith("http://") || url.startsWith("data:image/")) return url;
+        return "";
+      };
+
+      const statusBadge = (st) => {
+        const map = {
+          pending: ["قيد المراجعة", "badge-warning"],
+          approved: ["تحتاج دعماً", "badge-danger"],
+          in_progress: ["جاري التنفيذ", "badge-blue"],
+          completed: ["مكتملة", "badge-success"],
+          rejected: ["مرفوضة", "badge-gray"]
+        };
+        const [lbl, cls] = map[st] || [st, "badge-gray"];
+        return `<span class="badge ${cls}">${lbl}</span>`;
+      };
+
+      const populateStates = () => {
+        const opts = SUDAN_STATES.map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+        const filterOpts = `<option value="">كل الولايات</option>` + opts;
+        ["regState", "crState", "cvState"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = opts;
+        });
+        ["reqStateFilter", "jobStateFilter"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = filterOpts;
+        });
+      };
+
+      const renderServices = () => {
+        const grid = document.getElementById("servicesGrid");
+        if (!grid) return;
+        grid.innerHTML = SERVICES_REGISTRY.map(s => `
+          <button type="button" class="service-card" data-nav="${esc(s.id)}">
+            <div class="service-icon" style="background:${s.bg};color:${s.color};font-size:22px">${s.icon}</div>
+            <h4>${esc(s.title)}</h4>
+            <p>${esc(s.desc)}</p>
+          </button>
+        `).join("");
+      };
+
+      const updateBadges = () => {
+        const unread = state.db.notifications.filter(n => !n.read).length;
+        const badge = document.getElementById("headerNotifBadge");
+        if (badge) {
+          badge.textContent = unread;
+          badge.classList.toggle("hidden", unread === 0);
+        }
+
+        const userLabel = state.currentUser
+          ? `${state.currentProfile?.fullName || state.currentUser.email || "مستخدم"} (${state.currentProfile?.role || "citizen"})`
+          : "زائر";
+        const drawerLabel = document.getElementById("drawerUserLabel");
+        if (drawerLabel) drawerLabel.textContent = userLabel;
+
+        const links = [
+          { nav: "home", lbl: "🏠 الرئيسية" },
+          { nav: "help-requests", lbl: "💚 طلبات المساعدة" },
+          { nav: "create-request", lbl: "➕ تقديم طلب مساعدة" },
+          { nav: "initiatives", lbl: "🌱 المبادرات المجتمعية" },
+          { nav: "jobs", lbl: "💼 الوظائف" },
+          { nav: "agriculture", lbl: "🌾 الزراعة والتجارة" },
+          { nav: "education", lbl: "📚 التعليم" },
+          { nav: "citizen-voice", lbl: "📢 صوت المواطن" },
+          { nav: "security-trust", lbl: "🛡️ الأمان والثقة" },
+          { nav: "profile", lbl: "👤 حسابي" }
+        ];
+        if (state.currentProfile?.role === "admin") links.push({ nav: "admin", lbl: "⚙️ لوحة الإدارة والمطور" });
+
+        const drawerLinks = document.getElementById("drawerLinks");
+        if (drawerLinks) {
+          drawerLinks.innerHTML = links.map(l =>
+            `<button type="button" class="drawer-link" data-nav="${l.nav}">${l.lbl}</button>`
+          ).join("") + `<button type="button" class="drawer-link" data-action="open-dev-panel">🔌 إعدادات Firebase والربط</button>`;
+        }
+      };
+
+      const renderHelpRequests = () => {
+        const q = (document.getElementById("reqSearch")?.value || "").trim().toLowerCase();
+        const cat = document.getElementById("reqCatFilter")?.value || "";
+        const st = document.getElementById("reqStateFilter")?.value || "";
+        const userState = state.currentProfile?.state || "الخرطوم";
+
+        let list = state.db.help_requests.filter(r => {
+          const publicOk = ["approved", "in_progress", "completed"].includes(r.status)
+            || state.currentProfile?.role === "admin"
+            || (state.currentUser && r.ownerUid === state.currentUser.uid);
+          if (!publicOk) return false;
+          if (cat && r.category !== cat) return false;
+          if (st && r.state !== st) return false;
+          if (q && !`${r.title} ${r.locality} ${r.state}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (state.reqSort === "most_supported") list.sort((a, b) => (b.supportCount || 0) - (a.supportCount || 0));
+        else if (state.reqSort === "nearest") list.sort((a, b) => (b.state === userState ? 1 : 0) - (a.state === userState ? 1 : 0));
+        else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+        const container = document.getElementById("helpRequestsList");
+        if (!container) return;
+        container.innerHTML = list.length ? list.map(r => {
+          const imgSrc = safeImgSrc(r.imageUrl);
+          return `
+            <div class="req-card">
+              <div class="req-thumb">${imgSrc ? `<img src="${esc(imgSrc)}" alt="" />` : `<span>${esc(r.category)}</span>`}</div>
+              <div class="req-body">
+                <div>
+                  ${statusBadge(r.status)}
+                  <div class="req-title">${esc(r.title)}</div>
+                  <div class="req-meta"><span>📍 ${esc(r.locality)} – ${esc(r.state)}</span><span>🤝 ${r.supportCount || 0}</span></div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;align-self:flex-start" data-action="open-details" data-id="${esc(r.id)}">عرض التفاصيل ←</button>
+              </div>
+            </div>
+          `;
+        }).join("") : `<div class="empty-state">لا توجد طلبات مطابقة للبحث حالياً.</div>`;
+      };
+
+      const openDetails = (id) => {
+        const r = state.db.help_requests.find(x => x.id === id);
+        if (!r) return;
+        const imgSrc = safeImgSrc(r.imageUrl);
+        document.getElementById("helpDetailsContainer").innerHTML = `
+          <div class="card">
+            ${imgSrc ? `<img src="${esc(imgSrc)}" style="width:100%;height:190px;object-fit:cover;border-radius:12px;margin-bottom:12px" alt="" />` : ""}
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+              ${statusBadge(r.status)}
+              <span class="badge badge-gray">الأولوية: ${esc(r.urgency || "عادي")}</span>
+            </div>
+            <h2 style="font-size:20px;font-weight:900;margin-bottom:6px">${esc(r.title)}</h2>
+            <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:10px">📍 المنطقة: ${esc(r.locality)} – ${esc(r.state)} | 👥 المستفيدون: ${r.beneficiariesCount || 1}</p>
+            <p style="font-size:14.5px;margin-bottom:12px">${esc(r.description)}</p>
+            <div class="privacy-box">🛡️ الهوية سرية ولن تظهر للمتبرعين (التنسيق يتم عبر الإدارة فقط)</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <button type="button" class="btn btn-primary btn-block" data-action="support-req" data-id="${esc(r.id)}">💚 أرغب في تقديم المساعدة (${r.supportCount || 0})</button>
+              <button type="button" class="btn btn-outline-danger btn-block" data-action="report-req" data-id="${esc(r.id)}">⚠️ الإبلاغ عن هذه الحالة</button>
+            </div>
+          </div>
+        `;
+        setView("help-details");
+      };
+
+      const renderInitiatives = () => {
+        const list = state.db.initiatives.filter(i => !state.initCat || i.category === state.initCat);
+        const uid = state.currentUser?.uid || "guest";
+        document.getElementById("initiativesList").innerHTML = list.length ? list.map(i => {
+          const joined = (i.joinedUids || []).includes(uid);
+          return `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <span class="badge badge-success">${esc(i.category)}</span>
+                <span style="font-size:12px;color:var(--text-muted)">👥 ${i.participantsCount || 0} مشارك</span>
+              </div>
+              <h3 style="font-size:16px;font-weight:800">${esc(i.title)}</h3>
+              <p style="font-size:13.5px;color:var(--text-muted);margin:6px 0 10px">${esc(i.description)}</p>
+              <button type="button" class="btn ${joined ? "btn-soft" : "btn-primary"} btn-sm" data-action="join-init" data-id="${esc(i.id)}">
+                ${joined ? "✔ منضم للمبادرة" : "انضم للمبادرة"}
+              </button>
+            </div>
+          `;
+        }).join("") : `<div class="empty-state">لا توجد مبادرات في هذا التصنيف.</div>`;
+      };
+
+      const renderJobs = () => {
+        const q = (document.getElementById("jobSearch")?.value || "").trim().toLowerCase();
+        const st = document.getElementById("jobStateFilter")?.value || "";
+        const tp = document.getElementById("jobTypeFilter")?.value || "";
+        const list = state.db.jobs.filter(j =>
+          (!st || j.state === st) && (!tp || j.workType === tp) &&
+          (!q || `${j.title} ${j.organization}`.toLowerCase().includes(q))
+        );
+        document.getElementById("jobsList").innerHTML = list.length ? list.map(j => `
+          <div class="card">
+            <span class="badge badge-blue">${esc(j.workType || "دوام كامل")}</span>
+            <h3 style="font-size:16px;font-weight:800;margin-top:6px">${esc(j.title)}</h3>
+            <p style="font-size:13px;color:var(--text-muted)">${esc(j.organization)} – ${esc(j.state)}</p>
+            <p style="font-size:13.5px;margin-top:6px">${esc(j.description)}</p>
+          </div>
+        `).join("") : `<div class="empty-state">لا توجد وظائف مطابقة.</div>`;
+      };
+
+      const renderAgriculture = () => {
+        const list = state.db.agriculture_posts.filter(a => !state.agriCat || a.postType === state.agriCat);
+        document.getElementById("agricultureList").innerHTML = list.length ? list.map(a => `
+          <div class="card">
+            <span class="badge badge-success">${esc(a.postType)}</span>
+            <h3 style="font-size:16px;font-weight:800;margin-top:6px">${esc(a.title)}</h3>
+            <p style="font-size:12.5px;color:var(--text-muted)">📍 ${esc(a.locality || "")} – ${esc(a.state || "")}</p>
+            <p style="font-size:13.5px;margin-top:6px">${esc(a.details)}</p>
+          </div>
+        `).join("") : `<div class="empty-state">لا توجد منشورات زراعية حالياً.</div>`;
+      };
+
+      const renderEducation = () => {
+        const list = state.db.education_posts.filter(e => !state.eduCat || e.postType === state.eduCat);
+        document.getElementById("educationList").innerHTML = list.length ? list.map(e => `
+          <div class="card">
+            <span class="badge badge-gray">${esc(e.postType)}</span>
+            <h3 style="font-size:16px;font-weight:800;margin-top:6px">${esc(e.title)}</h3>
+            <p style="font-size:13.5px;margin-top:6px">${esc(e.details)}</p>
+          </div>
+        `).join("") : `<div class="empty-state">لا توجد فرص تعليمية حالياً.</div>`;
+      };
+
+      const renderCitizenVoice = () => {
+        const uid = state.currentUser?.uid;
+        const mine = state.db.citizen_reports.filter(r => r.ownerUid === uid);
+        document.getElementById("myCitizenReportsList").innerHTML = mine.length ? mine.map(r => `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between"><strong>${esc(r.title)}</strong>${statusBadge(r.status || "pending")}</div>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:4px">${esc(r.description)}</p>
+          </div>
+        `).join("") : `<div class="empty-state">لم ترسل بلاغات أو مقترحات بعد.</div>`;
+      };
+
+      const renderProfile = () => {
+        const p = state.currentProfile;
+        const container = document.getElementById("profileContainer");
+        if (!state.currentUser) {
+          container.innerHTML = `
+            <div class="page-pad" style="padding-top:24px">
+              <div class="card" style="text-align:center">
+                <h2 style="font-size:19px;font-weight:900;margin-bottom:8px">أنت تتصفح كزائر</h2>
+                <p style="color:var(--text-muted);font-size:13.5px;margin-bottom:14px">سجل الدخول بحساب Google أو البريد الإلكتروني لإدارة طلباتك.</p>
+                <button type="button" class="btn btn-primary btn-block" data-nav="login" style="margin-bottom:8px">تسجيل الدخول</button>
+                <button type="button" class="btn btn-google btn-block" data-action="google-login">الدخول بحساب جوجل</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+        const initial = (p?.fullName || state.currentUser.email || "م").slice(0, 1);
+        const photo = safeImgSrc(p?.photoURL);
+        container.innerHTML = `
+          <div class="profile-hero">
+            <div class="avatar-circle">${photo ? `<img src="${esc(photo)}" alt="" />` : esc(initial)}</div>
+            <h2 style="font-size:20px;font-weight:900">${esc(p?.fullName || "مستخدم نهضة")}</h2>
+            <p style="font-size:12.5px;opacity:0.9">${esc(state.currentUser.email || "")} • ${esc(p?.state || "السودان")}</p>
+          </div>
+          <div class="profile-card-wrap">
+            <div class="card" style="text-align:center">
+              <span class="badge badge-success">${p?.verified ? "✔ هوية موثقة" : "حساب نشط"}</span>
+              <p style="font-size:12.5px;color:var(--text-muted);margin-top:6px">الدور: ${esc(p?.role || "citizen")}</p>
+            </div>
+            <div class="menu-list">
+              <button type="button" class="menu-item" data-nav="notifications"><span class="menu-item-left">🔔 الإشعارات</span><span>‹</span></button>
+              <button type="button" class="menu-item" data-nav="security-trust"><span class="menu-item-left">🛡️ الأمان والخصوصية</span><span>‹</span></button>
+              <button type="button" class="menu-item" data-action="open-dev-panel"><span class="menu-item-left">🔌 إعدادات Firebase والربط</span><span>‹</span></button>
+              ${p?.role === "admin" ? `<button type="button" class="menu-item" data-nav="admin"><span class="menu-item-left">⚙️ لوحة الإدارة والمطور</span><span>‹</span></button>` : ""}
+              <button type="button" class="menu-item" data-action="logout" style="color:var(--danger)"><span class="menu-item-left">🚪 تسجيل الخروج</span><span>‹</span></button>
+            </div>
+          </div>
+        `;
+      };
+
+      const renderNotifications = () => {
+        document.getElementById("notificationsList").innerHTML = state.db.notifications.length ? state.db.notifications.map(n => `
+          <div class="card" style="border-right:4px solid ${n.read ? "#CBD5E1" : "var(--primary)"}">
+            <strong>${esc(n.title)}</strong>
+            <p style="font-size:13px;color:var(--text-muted);margin-top:4px">${esc(n.body)}</p>
+          </div>
+        `).join("") : `<div class="empty-state">لا توجد إشعارات.</div>`;
+      };
+
+      const renderAdmin = () => {
+        const pending = state.db.help_requests.filter(r => r.status === "pending");
+        document.getElementById("adminContainer").innerHTML = `
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-val">${state.db.help_requests.length}</div><div class="stat-lbl">إجمالي الطلبات</div></div>
+            <div class="stat-card"><div class="stat-val">${pending.length}</div><div class="stat-lbl">بانتظار المراجعة</div></div>
+            <div class="stat-card"><div class="stat-val">${state.db.initiatives.length}</div><div class="stat-lbl">المبادرات</div></div>
+            <div class="stat-card"><div class="stat-val">${state.db.citizen_reports.length}</div><div class="stat-lbl">بلاغات صوت المواطن</div></div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;font-weight:800;margin-bottom:10px">مراجعة طلبات المساعدة</h3>
+            ${state.db.help_requests.map(r => `
+              <div style="border-bottom:1px solid var(--border);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <div>
+                  <strong>${esc(r.title)}</strong> <span style="font-size:12px;color:var(--text-muted)">(${esc(r.state)})</span>
+                  <div>${statusBadge(r.status)}</div>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <button type="button" class="btn btn-primary btn-sm" data-action="admin-status" data-id="${esc(r.id)}" data-status="approved">اعتماد</button>
+                  <button type="button" class="btn btn-outline-danger btn-sm" data-action="admin-status" data-id="${esc(r.id)}" data-status="rejected">رفض</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="card">
+            <h3 style="font-size:15px;font-weight:800;margin-bottom:8px">firestore.rules</h3>
+            <div class="code-box">${esc(FIRESTORE_RULES_TEXT)}</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:15px;font-weight:800;margin-bottom:8px">storage.rules</h3>
+            <div class="code-box">${esc(STORAGE_RULES_TEXT)}</div>
+          </div>
+        `;
+      };
+
+      const renderCurrentView = (viewId) => {
+        if (viewId === "help-requests") renderHelpRequests();
+        if (viewId === "initiatives") renderInitiatives();
+        if (viewId === "jobs") renderJobs();
+        if (viewId === "agriculture") renderAgriculture();
+        if (viewId === "education") renderEducation();
+        if (viewId === "citizen-voice") renderCitizenVoice();
+        if (viewId === "profile") renderProfile();
+        if (viewId === "notifications") renderNotifications();
+        if (viewId === "admin") renderAdmin();
+        updateBadges();
+      };
+
+      const setView = (viewId, push = true) => {
+        const protectedViews = ["create-request", "citizen-voice", "notifications"];
+        if (protectedViews.includes(viewId) && !state.currentUser) {
+          toast("يرجى تسجيل الدخول أولاً للمتابعة", "error");
+          viewId = "login";
+        }
+        if (viewId === "admin" && state.currentProfile?.role !== "admin") {
+          toast("هذه الصفحة مخصصة للإدارة فقط", "error");
+          return;
+        }
+
+        if (push && state.currentView !== viewId && !["splash", "login"].includes(viewId)) {
+          state.historyStack.push(state.currentView);
+        }
+        state.currentView = viewId;
+
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        document.getElementById(`view-${viewId}`)?.classList.add("active");
+
+        const shell = document.getElementById("appShell");
+        const header = document.getElementById("topHeader");
+        const nav = document.getElementById("bottomNav");
+        const backBtn = document.getElementById("backBtn");
+        const menuBtn = document.getElementById("menuBtn");
+        const flag = document.getElementById("headerFlag");
+        const title = document.getElementById("headerTitle");
+
+        const isAuth = ["splash", "login", "register"].includes(viewId);
+        header.classList.toggle("hidden", isAuth);
+        nav.classList.toggle("hidden", isAuth);
+        shell.classList.toggle("no-nav", isAuth);
+        shell.classList.toggle("wide-mode", viewId === "admin");
+
+        const mainTabs = ["home", "help-requests", "initiatives", "profile"];
+        const isMain = mainTabs.includes(viewId);
+        backBtn.classList.toggle("hidden", isMain);
+        menuBtn.classList.toggle("hidden", !isMain);
+        flag.classList.toggle("hidden", viewId !== "home");
+
+        const titles = {
+          home: "نهضة", "help-requests": "طلبات المساعدة", "help-details": "تفاصيل الحالة",
+          "create-request": "تقديم طلب مساعدة", initiatives: "المبادرات المجتمعية",
+          jobs: "الوظائف", agriculture: "الزراعة والتجارة", education: "التعليم",
+          "citizen-voice": "صوت المواطن", profile: "حسابي", notifications: "الإشعارات",
+          "security-trust": "الأمان والثقة", admin: "لوحة الإدارة والمطور"
+        };
+        if (title) title.textContent = titles[viewId] || "نهضة";
+
+        document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t.dataset.nav === viewId));
+        renderCurrentView(viewId);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      const openModal = (title, html) => {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalBody").innerHTML = html;
+        document.getElementById("modalBackdrop").classList.add("open");
+      };
+      const closeModal = () => document.getElementById("modalBackdrop").classList.remove("open");
+
+      const openDevPanel = () => {
+        const cfg = getFirebaseConfig() || DEFAULT_FIREBASE_CONFIG;
+        openModal("إعدادات Firebase والربط", `
+          <form id="fbConfigForm">
+            <div class="form-group"><label class="form-label">apiKey</label><input class="form-control" name="apiKey" value="${esc(cfg.apiKey)}" required /></div>
+            <div class="form-group"><label class="form-label">authDomain</label><input class="form-control" name="authDomain" value="${esc(cfg.authDomain)}" required /></div>
+            <div class="form-group"><label class="form-label">projectId</label><input class="form-control" name="projectId" value="${esc(cfg.projectId)}" required /></div>
+            <div class="form-group"><label class="form-label">storageBucket</label><input class="form-control" name="storageBucket" value="${esc(cfg.storageBucket)}" /></div>
+            <div class="form-group"><label class="form-label">messagingSenderId</label><input class="form-control" name="messagingSenderId" value="${esc(cfg.messagingSenderId)}" /></div>
+            <div class="form-group"><label class="form-label">appId</label><input class="form-control" name="appId" value="${esc(cfg.appId)}" required /></div>
+            <div style="display:flex;gap:8px">
+              <button type="submit" class="btn btn-primary" style="flex:1">حفظ وتفعيل Firebase</button>
+              <button type="button" class="btn btn-soft" data-action="reset-fb-cfg">الوضع المحلي</button>
+            </div>
+          </form>
+        `);
+        document.getElementById("fbConfigForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const nextCfg = Object.fromEntries(new FormData(e.target).entries());
+          storageSet(FB_CFG_KEY, JSON.stringify(nextCfg));
+          toast("تم حفظ الإعدادات، سيتم إعادة التحميل...", "success");
+          setTimeout(() => location.reload(), 700);
+        });
+      };
+
+      const withTimeout = (promise, ms = 5000) => Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), ms))
+      ]);
+
+      const initFirebaseIfConfigured = async () => {
+        const cfg = getFirebaseConfig();
+        if (!cfg) {
+          const banner = document.getElementById("devBannerText");
+          if (banner) banner.textContent = "الوضع المحلي الآمن (قبل ربط Firebase)";
+          return;
+        }
+        try {
+          const [appMod, authMod, fsMod, stMod] = await withTimeout(Promise.all([
+            import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+            import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+            import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js"),
+            import("https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js")
+          ]), 5000);
+
+          const app = appMod.initializeApp(cfg);
+          const auth = authMod.getAuth(app);
+          const firestore = fsMod.getFirestore(app);
+          const storage = stMod.getStorage(app);
+          state.fb = { enabled: true, app, auth, firestore, storage, sdk: { authMod, fsMod, stMod } };
+          const banner = document.getElementById("devBannerText");
+          if (banner) banner.textContent = `متصل بـ Firebase: ${cfg.projectId}`;
+
+          authMod.onAuthStateChanged(auth, async (user) => {
+            state.currentUser = user;
+            if (user) {
+              const snap = await fsMod.getDoc(fsMod.doc(firestore, "users", user.uid));
+              if (snap.exists()) {
+                state.currentProfile = snap.data();
+              } else {
+                const profile = {
+                  uid: user.uid,
+                  fullName: user.displayName || user.email?.split("@")[0] || "مستخدم",
+                  email: user.email || "",
+                  photoURL: user.photoURL || "",
+                  state: "الخرطوم",
+                  role: "citizen",
+                  verified: false
+                };
+                await fsMod.setDoc(fsMod.doc(firestore, "users", user.uid), profile, { merge: true });
+                state.currentProfile = profile;
+              }
+            } else {
+              state.currentProfile = null;
+            }
+            updateBadges();
+          });
+
+          const qReq = fsMod.query(fsMod.collection(firestore, "help_requests"), fsMod.orderBy("createdAt", "desc"));
+          state.unsubs.push(fsMod.onSnapshot(qReq, (snap) => {
+            state.db.help_requests = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            if (state.currentView === "help-requests") renderHelpRequests();
+            if (state.currentView === "admin") renderAdmin();
+          }));
+        } catch (err) {
+          console.error(err);
+          state.fb.enabled = false;
+          const banner = document.getElementById("devBannerText");
+          if (banner) banner.textContent = "الوضع المحلي (تعذر تحميل Firebase)";
+        }
+      };
+
+      const suggestRegisterWithEmail = (email) => {
+        const regEmail = document.getElementById("regEmail");
+        if (regEmail && email) regEmail.value = email;
+        openModal("تعذر تسجيل الدخول", `
+          <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:14px">
+            تعذر التحقق من البريد أو كلمة المرور. إذا لم يكن لديك حساب بعد، يمكنك إنشاء حساب جديد بنفس البريد الآن.
+          </p>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn btn-primary" style="flex:1" data-action="go-register-prefilled">إنشاء حساب بهذا البريد</button>
+            <button type="button" class="btn btn-soft" data-action="close-modal">إغلاق</button>
+          </div>
+        `);
+      };
+
+      async function loginWithGoogleSmooth() {
+        if (state.fb.enabled && state.fb.sdk) {
+          try {
+            const { authMod } = state.fb.sdk;
+            const provider = new authMod.GoogleAuthProvider();
+            const res = await authMod.signInWithPopup(state.fb.auth, provider);
+            return res.user;
+          } catch (err) {
+            const fallbackCodes = [
+              "auth/popup-blocked",
+              "auth/popup-closed-by-user",
+              "auth/operation-not-supported-in-this-environment",
+              "auth/web-storage-unsupported"
+            ];
+            if (fallbackCodes.includes(err.code)) {
+              throw new Error(
+                "تعذرت نافذة Google داخل المعاينة الحالية. افتح التطبيق في Chrome مباشرة أو استخدم البريد الإلكتروني وكلمة المرور."
+              );
+            }
+            throw err;
+          }
+        }
+        const user = { uid: "local-google-user", email: "user@gmail.com", displayName: "مستخدم Google" };
+        const profile = { uid: user.uid, fullName: user.displayName, email: user.email, state: "الخرطوم", role: "citizen", verified: true };
+        state.currentUser = user;
+        state.currentProfile = profile;
+        saveLocalSession({ user, profile });
+        return user;
+      }
+
+      async function signInOrGuideEmail(email, password, onSuggestRegister) {
+        if (state.fb.enabled && state.fb.sdk) {
+          try {
+            const { authMod } = state.fb.sdk;
+            const cred = await authMod.signInWithEmailAndPassword(state.fb.auth, email.trim(), password);
+            return cred.user;
+          } catch (err) {
+            if (err.code === "auth/invalid-credential" || err.code === "auth/user-not-found") {
+              if (typeof onSuggestRegister === "function") onSuggestRegister(email.trim());
+              throw new Error(
+                'تعذر التحقق من البريد أو كلمة المرور. إذا لم تنشئ حساباً بعد، اضغط "إنشاء حساب بهذا البريد".'
+              );
+            }
+            throw err;
+          }
+        }
+        const isAdminDemo = email.trim().toLowerCase() === "admin@nahda.sd";
+        const user = { uid: isAdminDemo ? "demo-admin" : "local-" + Date.now(), email: email.trim() };
+        const profile = {
+          uid: user.uid,
+          fullName: isAdminDemo ? "مدير منصة نهضة" : email.trim().split("@")[0],
+          email: email.trim(), state: "الخرطوم", role: isAdminDemo ? "admin" : "citizen", verified: true
+        };
+        state.currentUser = user;
+        state.currentProfile = profile;
+        saveLocalSession({ user, profile });
+        return user;
+      }
+
+      const handleGoogleLogin = async () => {
+        try {
+          await loginWithGoogleSmooth();
+          toast(
+            state.fb.enabled ? "تم تسجيل الدخول بحساب Google" : "تم الدخول المحلي بحساب Google (اربط Firebase للتفعيل السحابي)",
+            "success"
+          );
+          setView("home");
+        } catch (err) {
+          toast(err.message || "فشل الدخول عبر Google", "error");
+        }
+      };
+
+      const readFileAsDataUrl = (file) => new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("تعذر قراءة الصورة"));
+        reader.readAsDataURL(file);
+      });
+
+      document.addEventListener("click", async (e) => {
+        const navBtn = e.target.closest("[data-nav]");
+        if (navBtn) {
+          document.getElementById("drawer").classList.remove("open");
+          document.getElementById("drawerBackdrop").classList.remove("open");
+          setView(navBtn.dataset.nav);
+          return;
+        }
+
+        const needOpt = e.target.closest(".need-option");
+        if (needOpt) {
+          document.querySelectorAll(".need-option").forEach(x => x.classList.remove("selected"));
+          needOpt.classList.add("selected");
+          state.selectedNeed = needOpt.dataset.need;
+          return;
+        }
+
+        const sortChip = e.target.closest("#reqSortChips .chip");
+        if (sortChip) {
+          document.querySelectorAll("#reqSortChips .chip").forEach(x => x.classList.remove("active"));
+          sortChip.classList.add("active");
+          state.reqSort = sortChip.dataset.sort;
+          renderHelpRequests();
+          return;
+        }
+
+        const initChip = e.target.closest("[data-init-cat]");
+        if (initChip) {
+          document.querySelectorAll("[data-init-cat]").forEach(x => x.classList.remove("active"));
+          initChip.classList.add("active");
+          state.initCat = initChip.dataset.initCat;
+          renderInitiatives();
+          return;
+        }
+
+        const agriChip = e.target.closest("[data-agri-cat]");
+        if (agriChip) {
+          document.querySelectorAll("[data-agri-cat]").forEach(x => x.classList.remove("active"));
+          agriChip.classList.add("active");
+          state.agriCat = agriChip.dataset.agriCat;
+          renderAgriculture();
+          return;
+        }
+
+        const eduChip = e.target.closest("[data-edu-cat]");
+        if (eduChip) {
+          document.querySelectorAll("[data-edu-cat]").forEach(x => x.classList.remove("active"));
+          eduChip.classList.add("active");
+          state.eduCat = eduChip.dataset.eduCat;
+          renderEducation();
+          return;
+        }
+
+        const actBtn = e.target.closest("[data-action]");
+        if (!actBtn) return;
+        const act = actBtn.dataset.action;
+
+        if (act === "open-drawer") {
+          document.getElementById("drawer").classList.add("open");
+          document.getElementById("drawerBackdrop").classList.add("open");
+        } else if (act === "close-drawer") {
+          document.getElementById("drawer").classList.remove("open");
+          document.getElementById("drawerBackdrop").classList.remove("open");
+        } else if (act === "go-back") {
+          const prev = state.historyStack.pop() || "home";
+          setView(prev, false);
+        } else if (act === "close-modal") {
+          closeModal();
+        } else if (act === "go-register-prefilled") {
+          closeModal();
+          setView("register");
+        } else if (act === "open-dev-panel") {
+          document.getElementById("drawer").classList.remove("open");
+          document.getElementById("drawerBackdrop").classList.remove("open");
+          openDevPanel();
+        } else if (act === "reset-fb-cfg") {
+          storageRemove(FB_CFG_KEY);
+          location.reload();
+        } else if (act === "google-login") {
+          await handleGoogleLogin();
+        } else if (act === "guest-enter") {
+          state.currentUser = null;
+          state.currentProfile = null;
+          saveLocalSession(null);
+          setView("home");
+        } else if (act === "forgot-password") {
+          const email = document.getElementById("loginEmail").value.trim();
+          if (!email) return toast("أدخل بريدك الإلكتروني أولاً", "error");
+          if (state.fb.enabled && state.fb.sdk) {
+            await state.fb.sdk.authMod.sendPasswordResetEmail(state.fb.auth, email);
+          }
+          toast("تم إرسال رابط استعادة كلمة المرور إن وجد الحساب", "success");
+        } else if (act === "logout") {
+          if (state.fb.enabled && state.fb.sdk) await state.fb.sdk.authMod.signOut(state.fb.auth);
+          state.currentUser = null;
+          state.currentProfile = null;
+          saveLocalSession(null);
+          toast("تم تسجيل الخروج", "success");
+          setView("login");
+        } else if (act === "open-details") {
+          openDetails(actBtn.dataset.id);
+        } else if (act === "support-req") {
+          const r = state.db.help_requests.find(x => x.id === actBtn.dataset.id);
+          if (!r) return;
+          r.supportCount = (r.supportCount || 0) + 1;
+          saveLocal(state.db);
+          if (state.fb.enabled && state.fb.sdk) {
+            await state.fb.sdk.fsMod.updateDoc(state.fb.sdk.fsMod.doc(state.fb.firestore, "help_requests", r.id), { supportCount: r.supportCount }).catch(() => {});
+          }
+          toast("تم تسجيل رغبتك في تقديم المساعدة وسيتم التنسيق بأمان", "success");
+          openDetails(r.id);
+        } else if (act === "report-req") {
+          state.db.notifications.unshift({
+            id: "n-" + Date.now(), userUid: "admin",
+            title: "بلاغ على حالة", body: `تم الإبلاغ عن الحالة ${actBtn.dataset.id}`, read: false
+          });
+          saveLocal(state.db);
+          toast("تم إرسال البلاغ للمراجعة الجادة", "success");
+        } else if (act === "join-init") {
+          const item = state.db.initiatives.find(x => x.id === actBtn.dataset.id);
+          if (!item) return;
+          const uid = state.currentUser?.uid || "guest";
+          item.joinedUids = item.joinedUids || [];
+          if (!item.joinedUids.includes(uid)) {
+            item.joinedUids.push(uid);
+            item.participantsCount = (item.participantsCount || 0) + 1;
+            saveLocal(state.db);
+            toast("تم انضمامك للمبادرة", "success");
+            renderInitiatives();
+          }
+        } else if (act === "mark-all-read") {
+          state.db.notifications.forEach(n => n.read = true);
+          saveLocal(state.db);
+          renderNotifications();
+          updateBadges();
+        } else if (act === "admin-status") {
+          const r = state.db.help_requests.find(x => x.id === actBtn.dataset.id);
+          if (!r) return;
+          r.status = actBtn.dataset.status;
+          saveLocal(state.db);
+          if (state.fb.enabled && state.fb.sdk) {
+            await state.fb.sdk.fsMod.updateDoc(state.fb.sdk.fsMod.doc(state.fb.firestore, "help_requests", r.id), { status: r.status }).catch(() => {});
+          }
+          toast("تم تحديث حالة الطلب", "success");
+          renderAdmin();
+        } else if (act === "create-initiative-modal") {
+          openModal("إضافة مبادرة جديدة", `
+            <form id="addInitForm">
+              <div class="form-group"><label class="form-label">العنوان</label><input class="form-control" name="title" required /></div>
+              <div class="form-group"><label class="form-label">التصنيف</label><select class="form-control" name="category"><option>الزراعة</option><option>البيئة</option><option>التعليم</option><option>الطاقة والصحة</option></select></div>
+              <div class="form-group"><label class="form-label">الوصف</label><textarea class="form-control" name="description" required></textarea></div>
+              <button type="submit" class="btn btn-primary btn-block">نشر المبادرة</button>
+            </form>
+          `);
+          document.getElementById("addInitForm").addEventListener("submit", (ev) => {
+            ev.preventDefault();
+            const fd = new FormData(ev.target);
+            state.db.initiatives.unshift({
+              id: "init-" + Date.now(), title: fd.get("title"), category: fd.get("category"),
+              description: fd.get("description"), participantsCount: 1, joinedUids: []
+            });
+            saveLocal(state.db);
+            closeModal();
+            renderInitiatives();
+            toast("تمت إضافة المبادرة", "success");
+          });
+        } else if (act === "create-job-modal") {
+          openModal("نشر فرصة عمل", `
+            <form id="addJobForm">
+              <div class="form-group"><label class="form-label">المسمى الوظيفي</label><input class="form-control" name="title" required /></div>
+              <div class="form-group"><label class="form-label">المؤسسة</label><input class="form-control" name="organization" required /></div>
+              <div class="form-group"><label class="form-label">الولاية</label><select class="form-control" name="state">${SUDAN_STATES.map(s => `<option>${esc(s)}</option>`).join("")}</select></div>
+              <div class="form-group"><label class="form-label">نوع العمل</label><select class="form-control" name="workType"><option>دوام كامل</option><option>دوام جزئي</option><option>تدريب</option><option>عمل عن بُعد</option></select></div>
+              <div class="form-group"><label class="form-label">الوصف</label><textarea class="form-control" name="description" required></textarea></div>
+              <button type="submit" class="btn btn-primary btn-block">نشر الوظيفة</button>
+            </form>
+          `);
+          document.getElementById("addJobForm").addEventListener("submit", (ev) => {
+            ev.preventDefault();
+            const fd = new FormData(ev.target);
+            state.db.jobs.unshift({
+              id: "job-" + Date.now(), title: fd.get("title"), organization: fd.get("organization"),
+              state: fd.get("state"), workType: fd.get("workType"), description: fd.get("description")
+            });
+            saveLocal(state.db);
+            closeModal();
+            renderJobs();
+            toast("تم نشر الوظيفة", "success");
+          });
+        } else if (act === "create-agri-modal") {
+          openModal("إضافة عرض أو طلب زراعي", `
+            <form id="addAgriForm">
+              <div class="form-group"><label class="form-label">النوع</label><select class="form-control" name="postType"><option>عرض منتجات</option><option>طلب منتجات</option><option>تعاون تجاري</option><option>دعم المزارعين</option></select></div>
+              <div class="form-group"><label class="form-label">العنوان</label><input class="form-control" name="title" required /></div>
+              <div class="form-group"><label class="form-label">الولاية</label><select class="form-control" name="state">${SUDAN_STATES.map(s => `<option>${esc(s)}</option>`).join("")}</select></div>
+              <div class="form-group"><label class="form-label">التفاصيل</label><textarea class="form-control" name="details" required></textarea></div>
+              <button type="submit" class="btn btn-primary btn-block">إضافة</button>
+            </form>
+          `);
+          document.getElementById("addAgriForm").addEventListener("submit", (ev) => {
+            ev.preventDefault();
+            const fd = new FormData(ev.target);
+            state.db.agriculture_posts.unshift({
+              id: "agri-" + Date.now(), postType: fd.get("postType"), title: fd.get("title"),
+              state: fd.get("state"), details: fd.get("details")
+            });
+            saveLocal(state.db);
+            closeModal();
+            renderAgriculture();
+            toast("تمت الإضافة", "success");
+          });
+        } else if (act === "create-edu-modal") {
+          openModal("إضافة فرصة أو مصدر تعليمي", `
+            <form id="addEduForm">
+              <div class="form-group"><label class="form-label">التصنيف</label><select class="form-control" name="postType"><option>منح دراسية</option><option>دورات ودروس</option><option>مستلزمات مدرسية</option><option>دعم المدارس</option></select></div>
+              <div class="form-group"><label class="form-label">العنوان</label><input class="form-control" name="title" required /></div>
+              <div class="form-group"><label class="form-label">التفاصيل</label><textarea class="form-control" name="details" required></textarea></div>
+              <button type="submit" class="btn btn-primary btn-block">إضافة</button>
+            </form>
+          `);
+          document.getElementById("addEduForm").addEventListener("submit", (ev) => {
+            ev.preventDefault();
+            const fd = new FormData(ev.target);
+            state.db.education_posts.unshift({
+              id: "edu-" + Date.now(), postType: fd.get("postType"), title: fd.get("title"), details: fd.get("details")
+            });
+            saveLocal(state.db);
+            closeModal();
+            renderEducation();
+            toast("تمت الإضافة", "success");
+          });
+        }
+      });
+
+      document.getElementById("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const email = document.getElementById("loginEmail").value.trim();
+        const pass = document.getElementById("loginPassword").value;
+        try {
+          await signInOrGuideEmail(email, pass, suggestRegisterWithEmail);
+          toast(state.fb.enabled ? "تم تسجيل الدخول بنجاح" : "تم تسجيل الدخول (الوضع المحلي)", "success");
+          setView("home");
+        } catch (err) {
+          toast(err.message || "بيانات الدخول غير صحيحة", "error");
+        }
+      });
+
+      document.getElementById("registerForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const fullName = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const phone = document.getElementById("regPhone").value.trim();
+        const st = document.getElementById("regState").value;
+        const locality = document.getElementById("regLocality").value.trim();
+        const role = document.getElementById("regRole").value;
+        const pass = document.getElementById("regPassword").value;
+
+        if (state.fb.enabled && state.fb.sdk) {
+          try {
+            const { authMod, fsMod } = state.fb.sdk;
+            const cred = await authMod.createUserWithEmailAndPassword(state.fb.auth, email, pass);
+            await authMod.updateProfile(cred.user, { displayName: fullName });
+            const profile = { uid: cred.user.uid, fullName, email, phone, state: st, locality, role, verified: false };
+            await fsMod.setDoc(fsMod.doc(state.fb.firestore, "users", cred.user.uid), profile);
+            state.currentProfile = profile;
+            toast("تم إنشاء الحساب بنجاح", "success");
+            setView("home");
+          } catch (err) {
+            toast(err.message || "تعذر إنشاء الحساب", "error");
+          }
+          return;
+        }
+        const user = { uid: "local-" + Date.now(), email };
+        const profile = { uid: user.uid, fullName, email, phone, state: st, locality, role, verified: false };
+        state.currentUser = user;
+        state.currentProfile = profile;
+        saveLocalSession({ user, profile });
+        state.db.users.push(profile);
+        saveLocal(state.db);
+        toast("تم إنشاء الحساب محلياً", "success");
+        setView("home");
+      });
+
+      document.getElementById("createRequestForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const desc = document.getElementById("crDesc").value.trim();
+        if (/(\+?\d[\d\s-]{7,})/.test(desc)) {
+          return toast("يُمنع كتابة أرقام الهواتف داخل الوصف العام؛ ضعها في حقل التواصل السري فقط.", "error");
+        }
+        const file = document.getElementById("crImage").files[0];
+        let imageUrl = "";
+        const uid = state.currentUser?.uid || "guest";
+
+        try {
+          if (file) {
+            if (file.size > 2 * 1024 * 1024) {
+              return toast("حجم الصورة يجب أن يكون أقل من 2MB", "error");
+            }
+            if (state.fb.enabled && state.fb.sdk && state.currentUser) {
+              const { stMod } = state.fb.sdk;
+              const sRef = stMod.ref(state.fb.storage, `nahda/requests/${uid}/${Date.now()}_${file.name}`);
+              await stMod.uploadBytes(sRef, file);
+              imageUrl = await stMod.getDownloadURL(sRef);
+            } else {
+              imageUrl = await readFileAsDataUrl(file);
+            }
+          }
+
+          const payload = {
+            ownerUid: uid,
+            category: state.selectedNeed,
+            state: document.getElementById("crState").value,
+            locality: document.getElementById("crLocality").value.trim(),
+            title: document.getElementById("crTitle").value.trim(),
+            description: desc,
+            beneficiariesCount: Number(document.getElementById("crBeneficiaries").value || 1),
+            urgency: document.getElementById("crUrgency").value,
+            status: "pending",
+            supportCount: 0,
+            imageUrl,
+            createdAt: Date.now()
+          };
+
+          const privateContact = document.getElementById("crPrivateContact").value.trim();
+
+          if (state.fb.enabled && state.fb.sdk && state.currentUser) {
+            const { fsMod } = state.fb.sdk;
+            const docRef = await fsMod.addDoc(fsMod.collection(state.fb.firestore, "help_requests"), { ...payload, createdAt: fsMod.serverTimestamp() });
+            await fsMod.setDoc(fsMod.doc(state.fb.firestore, "help_requests_private", docRef.id), { ownerUid: uid, privateContact }).catch(() => {});
+          } else {
+            const id = "req-" + Date.now();
+            state.db.help_requests.unshift({ id, ...payload });
+            state.db.help_requests_private.push({ id, ownerUid: uid, privateContact });
+            saveLocal(state.db);
+          }
+
+          e.target.reset();
+          toast("تم إرسال طلبك للمراجعة بنجاح", "success");
+          setView("help-requests");
+        } catch (err) {
+          toast(err.message || "تعذر إرسال الطلب", "error");
+        }
+      });
+
+      document.getElementById("citizenVoiceForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        state.db.citizen_reports.unshift({
+          id: "cv-" + Date.now(),
+          ownerUid: state.currentUser?.uid || "guest",
+          type: document.getElementById("cvType").value,
+          state: document.getElementById("cvState").value,
+          title: document.getElementById("cvTitle").value.trim(),
+          description: document.getElementById("cvDesc").value.trim(),
+          status: "pending"
+        });
+        saveLocal(state.db);
+        e.target.reset();
+        renderCitizenVoice();
+        toast("تم إرسال بلاغك بسرية", "success");
+      });
+
+      ["reqSearch", "reqCatFilter", "reqStateFilter"].forEach(id => {
+        const el = document.getElementById(id);
+        el?.addEventListener("input", renderHelpRequests);
+        el?.addEventListener("change", renderHelpRequests);
+      });
+      ["jobSearch", "jobStateFilter", "jobTypeFilter"].forEach(id => {
+        const el = document.getElementById(id);
+        el?.addEventListener("input", renderJobs);
+        el?.addEventListener("change", renderJobs);
+      });
+
+      const finishSplash = () => {
+        if (state.splashDone) return;
+        state.splashDone = true;
+        setView("home", false);
+      };
+
+      const boot = () => {
+        try {
+          populateStates();
+          renderServices();
+          updateBadges();
+        } catch (err) {
+          console.error("Init UI error:", err);
+        }
+        setTimeout(finishSplash, 600);
+        initFirebaseIfConfigured().catch(() => {});
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot, { once: true });
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
